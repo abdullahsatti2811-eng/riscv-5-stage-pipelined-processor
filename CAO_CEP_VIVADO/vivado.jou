@@ -1,0 +1,81 @@
+#-----------------------------------------------------------
+# Vivado v2018.2 (64-bit)
+# SW Build 2258646 on Thu Jun 14 20:03:12 MDT 2018
+# IP Build 2256618 on Thu Jun 14 22:10:49 MDT 2018
+# Start of session at: Sat Dec  5 22:02:13 2026
+# Process ID: 12336
+# Current directory: C:/riscv_cep/cep
+# Command line: vivado.exe -gui_launcher_event rodinguilauncherevent11068 C:\riscv_cep\cep\cep.xpr
+# Log file: C:/riscv_cep/cep/vivado.log
+# Journal file: C:/riscv_cep/cep\vivado.jou
+#-----------------------------------------------------------
+start_gui
+open_project C:/riscv_cep/cep/cep.xpr
+update_compile_order -fileset sources_1
+launch_simulation
+source tb_riscv_pipeline.tcl
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[1]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[2]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[3]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[4]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[5]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[6]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[7]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[8]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[9]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[10]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[11]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_regfile/regs[12]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/u_dmem/mem[0]}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/pc_current}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/if_id_instr}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/branch_taken}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/stall_bubble}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/forward_a}} 
+current_wave_config {Untitled 1}
+add_wave {{/tb_riscv_pipeline/dut/forward_b}} 
+restart
+run all
+run all
+add_bp {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} 53
+remove_bps -file {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} -line 53
+add_bp {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} 53
+remove_bps -file {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} -line 53
+add_bp {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} 53
+remove_bps -file {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} -line 53
+add_bp {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} 53
+remove_bps -file {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} -line 53
+add_bp {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} 47
+add_bp {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} 49
+remove_bps -file {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} -line 49
+add_bp {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} 49
+remove_bps -file {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} -line 49
+add_bp {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} 49
+remove_bps -file {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} -line 49
+remove_bps -all
+add_bp {C:/riscv_cep/cep/sim/tb_riscv_pipeline.v} 55
+remove_bps -all
+save_wave_config {C:/riscv_cep/cep/tb_riscv_pipeline_behav.wcfg}
+add_files -fileset sim_1 -norecurse C:/riscv_cep/cep/tb_riscv_pipeline_behav.wcfg
+set_property xsim.view C:/riscv_cep/cep/tb_riscv_pipeline_behav.wcfg [get_filesets sim_1]
+close_sim
