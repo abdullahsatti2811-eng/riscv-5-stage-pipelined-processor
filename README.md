@@ -15,11 +15,24 @@ module plus a full-processor testbench with a CPI / performance report.
 | Memory | `LW`, `SW` |
 | Branch | `BEQ`, `BNE` |
 
+## Architecture
+
+![Datapath and control signals for all 5 pipeline stages](<output images/Screenshot 2026-12-16 232032.png>)
+
+*IF → ID → EX → MEM → WB datapath. Black = normal datapath, red dashed = forwarding
+paths into the ALU, orange = stall control from the Hazard Detection Unit, blue =
+branch resolution and the PC/IF-ID flush path.*
+
 ## Hazard handling
 
 - **RAW data hazards** → resolved by a Forwarding Unit (EX/MEM → EX and MEM/WB → EX)
 - **Load-use hazard** → detected by the Hazard Detection Unit, resolved with a 1-cycle stall + bubble
 - **Control hazards** (taken branches) → branch is resolved in EX; a taken branch flushes IF/ID and ID/EX (2-cycle penalty)
+
+![Pipeline timing diagram showing every instruction's stage per clock cycle, including the load-use stall and the two branch flushes](<output images/Screenshot 2026-12-16 232129.png>)
+
+*Pipeline timing diagram for `program.asm`: 19 instructions fetched, 1 load-use
+stall (`ID*`), 2 taken-branch flushes (`X`), 17 instructions actually retired.*
 
 ## Repository structure
 
@@ -53,6 +66,8 @@ module plus a full-processor testbench with a CPI / performance report.
 │   │   │                       # imm_gen_test.s, reg_file_test.s), plus program.asm/.s,
 │   │   │                       # program2_ripes.asm and expected_results.md
 │   └── *.wcfg                  # saved waveform view configurations for the simulator
+│
+├── output images/               # Waveform / console screenshots from Vivado simulation runs
 │
 └── docs/                       # Project assignment PDF + the submitted CEP report PDF
     ├── Computer-Architecture-and-Organization-Lab-Project-Assignment-*.pdf
@@ -95,12 +110,22 @@ prints only the `PASS`/`FAIL`/summary lines.
 - Run **`assembly/program2_ripes.asm`** the same way to additionally cover `ANDI`,
   `ORI`, and a **not-taken** `BEQ`/`BNE` (the main program only exercises taken branches).
 
-## Performance / CPI
+## Simulation results
 
-`tb_riscv_pipeline.v` measures the actual cycle count, load-use stalls and
-taken-branch flushes from simulation and prints a CPI summary at the end of the run.
-See `assembly/expected_results.md` for the expected register values, the full list of
-test cases this program covers, and the performance/CPI breakdown used in the report.
+`tb_riscv_pipeline.v` drives the processor with `program.asm`, waits for the pipeline
+to drain, then checks every register and `mem[0]` against the expected values, and
+finally prints a performance summary measured directly from the simulation (not
+estimated):
+
+![Vivado waveform of the full processor: cycles, stalls, flushes counters, PC, forwarding signals](<output images/Screenshot 2026-12-12 103427.png>)
+
+![Tcl console: every register and mem[0] reported PASS](<output images/Screenshot 2026-12-12 105026.png>)
+
+![Tcl console: measured performance - 17 instructions retired, 1 load-use stall, 2 taken-branch flushes, 26 cycles, CPI = 26/17](<output images/Screenshot 2026-12-12 105115.png>)
+
+More screenshots (per-module testbench runs, etc.) are in `output images/`. The full
+write-up, including the single-cycle comparison and performance discussion, is in
+`docs/RISCV_Pipeline_CEP_Report.pdf`.
 
 ## Course context
 
